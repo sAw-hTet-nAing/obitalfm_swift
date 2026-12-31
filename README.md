@@ -2,13 +2,15 @@
 
 > **A native SwiftUI internet radio app featuring a 3D MapKit radio globe, Apple Music–inspired editorial discovery, Liquid Glass mini-player, and offline-ready SwiftData library.**
 
+![CI](https://github.com/sAw-hTet-nAing/obitalfm_swift/actions/workflows/ci.yml/badge.svg?branch=main)
+![License: MIT](https://img.shields.io/badge/License-MIT-black)
 ![Platform](https://img.shields.io/badge/Platform-iOS%20%7C%20iPadOS-000000?logo=apple&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-6%20Concurrency-F05138?logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI%20%2B%20MapKit-0A84FF?logo=swift&logoColor=white)
 ![SwiftData](https://img.shields.io/badge/Persistence-SwiftData-34D399)
 ![Audio](https://img.shields.io/badge/Audio-AVFoundation%20%2B%20MediaPlayer-1C1C1E)
 
-OrbitalFM connects to the **OrbitalFM Spring Boot Backend** (`/api/v1`) to stream live radio stations from around the world with a clean monochrome **Obsidian Dark** & **iOS Light** aesthetic, single emerald live-signal accents, and adaptive layouts for both **iPhone** and **iPad**.
+OrbitalFM connects to the **[OrbitalFM Spring Boot Backend](https://github.com/sAw-hTet-nAing/obitalfm_java)** (`/api/v1`) to stream live radio stations from around the world with a clean monochrome **Obsidian Dark** & **iOS Light** aesthetic, single emerald live-signal accents, and adaptive layouts for both **iPhone** and **iPad**.
 
 ---
 
@@ -61,7 +63,7 @@ obitalfm/
 ├── Core/
 │   ├── Audio/                       # AudioPlayerService (AVPlayer, Lock Screen, Sleep Timer, Queue)
 │   ├── Components/                  # CachedNetworkImageView, StationRowView, OrbitalLogoMark, AirPlayButton, LocationManager
-│   ├── Netwrok/                     # Generic APIClient, Endpoint factories, APIError
+│   ├── Network/                     # Generic APIClient, Endpoint factories, APIError
 │   ├── Persistence/                 # LibraryStore (SwiftData Favorites & Recently Tuned)
 │   ├── State/                       # Generic LoadState<T> & PagedState<T>
 │   └── Theme/                       # AppTheme (Obsidian Dark & iOS Light tokens, Dynamic Type, responsive helpers)
@@ -92,15 +94,22 @@ open obitalfm.xcodeproj
 Xcode automatically resolves the **Kingfisher** Swift Package dependency.
 
 ### 2. Configure the Backend URL
-In `Core/Netwrok/APIClient.swift`, set `defaultBaseURL` for physical device testing:
-```swift
-#if targetEnvironment(simulator)
-    private static let defaultBaseURL = "http://localhost:8080/api/v1"
-#else
-    private static let defaultBaseURL = "http://<your-mac-name>.local:8080/api/v1"
-#endif
+`APIClient` reads `API_BASE_URL` directly from `obitalfm/Info.plist` (defaults to `http://localhost:8080/api/v1` for the iOS Simulator).
+
+For testing on a **physical iPhone** over local Wi-Fi, update `API_BASE_URL` in `Info.plist` to your Mac's Bonjour hostname (run `scutil --get LocalHostName` in Terminal) or your deployed HTTPS server URL:
+```xml
+<key>API_BASE_URL</key>
+<string>http://your-mac-name.local:8080/api/v1</string>
 ```
-*(Run `scutil --get LocalHostName` in Terminal to find your Mac's `.local` hostname, or replace with your production HTTPS API URL.)*
+
+---
+
+## Engineering Highlights & Challenges Solved
+
+- **2-Tier 3D MapKit Globe without Lag:** Loading 50k+ pins freezes MapKit. OrbitalFM dynamically switches between lightweight **City Beacons** (`>= 1,200 km` altitude) and **Nearby Stations** (`< 1,200 km`), using debounced (250ms), cancellable structured-concurrency `Task`s on `.onMapCameraChange(frequency: .onEnd)`.
+- **Swift 6 Strict Concurrency:** Pure `Codable` DTOs are marked `nonisolated` + `Sendable` for off-main-thread decoding under Xcode's default MainActor isolation, while ViewModels and `AudioPlayerService` stay safely `@MainActor`-isolated.
+- **120fps ProMotion Orbital Artwork & Scrolling:** `OrbitalArtworkView` uses `TimelineView(.animation(paused:))` so counter-rotating rings and emerald signal pulses freeze smoothly on pause without angle resets, while `LazyVStack`/`LazyHStack` + `CachedNetworkImageView` (Kingfisher 3x downsampling + `cancelOnDisappear`) keep complex Discover grids buttery smooth.
+- **Production Audio Architecture:** `AVAudioSession` activation runs off the main thread (`Task.detached`), `AVPlayer.timeControlStatus` KVO drives real buffering states, and `MPNowPlayingInfoCenter` + `MPRemoteCommandCenter` + `AVRoutePickerView` power Lock Screen, Dynamic Island, and AirPlay controls.
 
 ### 3. Run on Simulator or iPhone
 - Select an iPhone or iPad Simulator (or a physical device on the same Wi-Fi network) and press **`Cmd + R`**.
@@ -111,7 +120,7 @@ In `Core/Netwrok/APIClient.swift`, set `defaultBaseURL` for physical device test
 
 ## Companion Backend
 
-Pair this app with the **OrbitalFM Spring Boot Backend** (`com.saw.orbitalfm`), which provides all `/api/v1/*` endpoints, PostgreSQL + Liquibase migrations, and RapidAPI station ingestion.
+Pair this app with **[OrbitalFM Spring Boot Backend](https://github.com/sAw-hTet-nAing/obitalfm_java)** (`com.saw.orbitalfm`), which provides all `/api/v1/*` endpoints, PostgreSQL + Liquibase migrations, and RapidAPI station ingestion.
 
 ---
 
