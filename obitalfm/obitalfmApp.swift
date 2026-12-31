@@ -9,12 +9,11 @@ import SwiftData
 import SwiftUI
 
 @main
-struct obitalfmApp: App {
-
+struct OrbitalFMApp: App {
     var body: some Scene {
         WindowGroup {
-           AppRouterView()
+            AppRouterView()
         }
-
+        .modelContainer(for: SavedStation.self)
     }
 }
