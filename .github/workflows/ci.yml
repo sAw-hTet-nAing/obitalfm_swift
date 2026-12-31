@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+
+jobs:
+  build:
+    name: Build iOS Simulator
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve Swift Package dependencies
+        run: xcodebuild -resolvePackageDependencies -project obitalfm.xcodeproj -scheme obitalfm
+
+      - name: Build for iOS Simulator
+        run: |
+          xcodebuild \
+            -project obitalfm.xcodeproj \
+            -scheme obitalfm \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
