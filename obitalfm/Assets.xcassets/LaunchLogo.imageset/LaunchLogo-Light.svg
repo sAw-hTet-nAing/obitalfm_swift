@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <!-- Outer orbital arcs + satellite dot (rotated -45 deg, matching OrbitalLogoMark) -->
+  <g transform="rotate(-45 64 64)">
+    <path d="M 115.38 86.25 A 56 56 0 0 1 77.93 118.24" stroke="#000000" stroke-opacity="0.50" stroke-width="4.93" stroke-linecap="round"/>
+    <path d="M 50.07 118.24 A 56 56 0 0 1 9.76 77.93" stroke="#000000" stroke-opacity="0.42" stroke-width="4.93" stroke-linecap="round"/>
+    <path d="M 9.76 50.07 A 56 56 0 0 1 50.07 9.76" stroke="#000000" stroke-opacity="0.50" stroke-width="4.93" stroke-linecap="round"/>
+    <path d="M 77.93 9.76 A 56 56 0 0 1 115.38 41.75" stroke="#000000" stroke-opacity="0.58" stroke-width="4.93" stroke-linecap="round"/>
+    <circle cx="120" cy="64" r="5.32" fill="#000000"/>
+  </g>
+  <!-- Middle symmetrical arcs -->
+  <g transform="rotate(-45 64 64)">
+    <path d="M 102.71 75.25 A 40.32 40.32 0 0 1 75.25 102.71" stroke="#000000" stroke-opacity="0.74" stroke-width="5.15" stroke-linecap="round"/>
+    <path d="M 52.75 102.71 A 40.32 40.32 0 0 1 25.29 75.25" stroke="#000000" stroke-opacity="0.74" stroke-width="5.15" stroke-linecap="round"/>
+    <path d="M 25.29 52.75 A 40.32 40.32 0 0 1 52.75 25.29" stroke="#000000" stroke-opacity="0.74" stroke-width="5.15" stroke-linecap="round"/>
+    <path d="M 75.25 25.29 A 40.32 40.32 0 0 1 102.71 52.75" stroke="#000000" stroke-opacity="0.74" stroke-width="5.15" stroke-linecap="round"/>
+  </g>
+  <!-- Core O ring -->
+  <circle cx="64" cy="64" r="21.28" stroke="#000000" stroke-width="8.06"/>
+</svg>

@@ -5,6 +5,7 @@
 //  Created by sAw on 28/12/2026.
 //
 
+import SwiftData
 import SwiftUI
 
 enum AppTab: Hashable {
@@ -15,87 +16,70 @@ enum AppTab: Hashable {
 }
 
 struct RootTabView: View {
+    @Environment(AudioPlayerService.self) private var audioPlayer
     @Bindable var router: AppRouterViewModel
-    @State private var searchText: String = ""
+    @State private var showNowPlaying = false
 
     var body: some View {
         TabView(selection: $router.selectedTab) {
             Tab("Discover", systemImage: "safari", value: AppTab.discover) {
                 NavigationStack {
-                    placeholderView(
-                        title: "Discover",
-                        icon: "safari",
-                        subtitle:
-                            "Leaderboard, Genres & Nearby Signals (Step 6)"
-                    )
+                    DiscoverView(router: router)
                 }
             }
 
             Tab("Globe", systemImage: "globe", value: AppTab.globe) {
                 NavigationStack {
-                    placeholderView(
-                        title: "Globe",
-                        icon: "globe",
-                        subtitle: "3D MapKit Radio Globe + Live API (Step 5)"
-                    )
+                    GlobeView(router: router)
                 }
             }
 
             Tab("Library", systemImage: "heart", value: AppTab.library) {
                 NavigationStack {
-                    placeholderView(
-                        title: "Library",
-                        icon: "heart",
-                        subtitle: "Saved Favorites & Recently Tuned (Step 9)"
-                    )
+                    LibraryView()
                 }
             }
 
             // Separated floating Search tab (native iOS Tab(role: .search))
-            Tab("Search",systemImage: "magnifyingglass",value: AppTab.search,role: .prominent,) {
+            Tab(value: AppTab.search, role: .search) {
                 NavigationStack {
-                    placeholderView(
-                        title: "Search",
-                        icon: "magnifyingglass",
-                        subtitle:
-                            "Search 50,000+ stations by name, city, or genre (Step 8)"
-                    )
-                    .searchable(
-                        text: $searchText,
-                        prompt: "Stations, cities, countries"
-                    )
+                    SearchView(router: router)
                 }
             }
         }
         .tabViewStyle(.sidebarAdaptable)
-        
-    }
-
-    private func placeholderView(title: String, icon: String, subtitle: String)
-        -> some View
-    {
-        ZStack {
-            AppTheme.Colors.background
-                .ignoresSafeArea()
-
-            ContentUnavailableView {
-                Label(title, systemImage: icon)
-            } description: {
-                Text(subtitle)
-                    .font(AppTheme.Typography.subheadline)
+        .tabViewBottomAccessory(isEnabled: audioPlayer.currentStation != nil) {
+            MiniPlayerView {
+                showNowPlaying = true
             }
         }
-        .navigationTitle(title)
+        .sheet(isPresented: $showNowPlaying) {
+            NowPlayingSheet { coordinate in
+                router.focusGlobe(at: coordinate)
+            }
+            .presentationDragIndicator(.visible)
+        }
     }
 }
 
 #Preview("Tabs — iPhone Dark") {
-    RootTabView(router: AppRouterViewModel())
+    let player = AudioPlayerService()
+    player.currentStation = .preview
+    player.state = .playing
+    return RootTabView(router: AppRouterViewModel())
         .preferredColorScheme(.dark)
+        .environment(player)
+        .environment(LibraryStore())
+        .modelContainer(for: SavedStation.self, inMemory: true)
 }
 
 #Preview("Tabs — iPhone Light") {
-    RootTabView(router: AppRouterViewModel())
+    let player = AudioPlayerService()
+    player.currentStation = .preview
+    player.state = .playing
+    return RootTabView(router: AppRouterViewModel())
         .preferredColorScheme(.light)
+        .environment(player)
+        .environment(LibraryStore())
+        .modelContainer(for: SavedStation.self, inMemory: true)
 }
-
