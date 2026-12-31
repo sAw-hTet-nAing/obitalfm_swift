@@ -18,14 +18,16 @@ final class APIClient: APIClientProtocol {
     let baseURL: String
     private let session: URLSession
 
-    #if targetEnvironment(simulator)
-        private static let defaultBaseURL = "http://localhost:8080/api/v1"
-    #else
-        private static let defaultBaseURL = "http://sAws-MacBook-Pro.local:8080/api/v1"
-    #endif
+    private static var defaultBaseURL: String {
+        if let configured = Bundle.main.object(forInfoDictionaryKey: "API_BASE_URL") as? String,
+           !configured.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return configured
+        }
+        return "http://localhost:8080/api/v1"
+    }
 
     init(
-        baseURL: String = defaultBaseURL,
+        baseURL: String = APIClient.defaultBaseURL,
         session: URLSession = .shared
     ) {
         self.baseURL = baseURL
