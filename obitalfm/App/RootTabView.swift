@@ -48,16 +48,36 @@ struct RootTabView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
-        .tabViewBottomAccessory(isEnabled: audioPlayer.currentStation != nil) {
-            MiniPlayerView {
-                showNowPlaying = true
-            }
-        }
+        .modifier(
+            MiniPlayerAccessoryModifier(
+                isEnabled: audioPlayer.currentStation != nil,
+                onTap: { showNowPlaying = true }
+            )
+        )
         .sheet(isPresented: $showNowPlaying) {
             NowPlayingSheet { coordinate in
                 router.focusGlobe(at: coordinate)
             }
             .presentationDragIndicator(.visible)
+        }
+    }
+}
+
+private struct MiniPlayerAccessoryModifier: ViewModifier {
+    let isEnabled: Bool
+    let onTap: () -> Void
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.1, *) {
+            content.tabViewBottomAccessory(isEnabled: isEnabled) {
+                MiniPlayerView(onTap: onTap)
+            }
+        } else {
+            content.tabViewBottomAccessory {
+                if isEnabled {
+                    MiniPlayerView(onTap: onTap)
+                }
+            }
         }
     }
 }
