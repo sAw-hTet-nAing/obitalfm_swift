@@ -22,6 +22,8 @@ OrbitalFM connects to the **[OrbitalFM Spring Boot Backend](https://github.com/s
 
 ---
 
+https://github.com/user-attachments/assets/0aab5362-f5b8-4256-a8dd-13d59665ea42
+
 ## Highlights & Features
 
 - **Native Launch Screen & Animated Splash:** Semantic Light/Dark vector Launch Screen seamlessly handing off into the animated concentric `OrbitalLogoMark` splash and Location onboarding flow.
