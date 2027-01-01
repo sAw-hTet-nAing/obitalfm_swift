@@ -22,7 +22,11 @@ OrbitalFM connects to the **[OrbitalFM Spring Boot Backend](https://github.com/s
 
 ---
 
-https://github.com/user-attachments/assets/0aab5362-f5b8-4256-a8dd-13d59665ea42
+
+
+https://github.com/user-attachments/assets/7dcd15aa-ae67-4ef4-87d4-d38e2b7d9076
+
+
 
 ## Highlights & Features
 
