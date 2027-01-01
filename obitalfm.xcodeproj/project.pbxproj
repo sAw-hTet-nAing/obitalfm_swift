@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 110;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -39,9 +39,11 @@
 /* Begin PBXFrameworksBuildPhase section */
 		BBFFD233EEE29510F2E2E19E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				E05CC7F0B6A85ADED92C441D /* Kingfisher in Frameworks */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
@@ -121,16 +123,20 @@
 /* Begin PBXResourcesBuildPhase section */
 		B807031745C8A79D8907040E /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1B6852915A0A7AAE9C5F651A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
@@ -373,5 +379,4 @@
 /* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 03207C78CD6E95D29F6BDE96 /* Project object */;
-	validationLevel = 1;
 }
