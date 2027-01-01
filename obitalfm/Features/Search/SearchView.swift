@@ -58,31 +58,19 @@ struct SearchView: View {
     // MARK: - Subviews
 
     private var sortPicker: some View {
-        HStack(spacing: 2) {
+        Picker(
+            "Sort",
+            selection: Binding(
+                get: { viewModel.filter.sort },
+                set: { viewModel.setSort($0) }
+            )
+        ) {
             ForEach(StationSort.allCases) { option in
-                let isSelected = viewModel.filter.sort == option
-                Button {
-                    viewModel.setSort(option)
-                } label: {
-                    Text(option.label)
-                        .font(AppTheme.Typography.caption.weight(.medium))
-                        .padding(.horizontal, AppTheme.Spacing.sm)
-                        .padding(.vertical, 4)
-                        .foregroundStyle(
-                            isSelected
-                                ? (colorScheme == .dark ? Color.black : Color.white)
-                                : AppTheme.Colors.secondaryText
-                        )
-                        .background(
-                            isSelected ? AppTheme.Colors.primaryText : Color.clear,
-                            in: RoundedRectangle(cornerRadius: 7)
-                        )
-                }
-                .buttonStyle(.plain)
+                Text(option.label).tag(option)
             }
         }
-        .padding(3)
-        .background(AppTheme.Colors.elevatedFill, in: RoundedRectangle(cornerRadius: 9))
+        .pickerStyle(.segmented)
+        .fixedSize()
     }
 
     private var activeFilterChips: some View {
